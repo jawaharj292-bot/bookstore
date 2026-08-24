@@ -22,7 +22,6 @@
 |-- delete-book.php
 |-- delete.php
 |-- discount.png
-|-- Final vicky documentation.pdf
 |-- first.jpg
 |-- fixdb.php
 |-- form.php
@@ -47,6 +46,7 @@
 |-- payment.php
 |-- place-order.php
 |-- profile.php
+|-- README.md
 |-- register.php
 |-- remove-from-cart.php
 |-- reset-admin.php
