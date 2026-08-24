@@ -1,0 +1,67 @@
+CREATE DATABASE IF NOT EXISTS bookstore;
+USE bookstore;
+
+CREATE TABLE IF NOT EXISTS Books (
+    BookId INT AUTO_INCREMENT PRIMARY KEY,
+    BookName VARCHAR(255) NOT NULL,
+    Author VARCHAR(255) NOT NULL,
+    Price DECIMAL(10, 2) NOT NULL,
+    ImageUrl VARCHAR(255),
+    Description TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS Users (
+    UserId INT AUTO_INCREMENT PRIMARY KEY,
+    Name VARCHAR(255) NOT NULL,
+    Email VARCHAR(255) NOT NULL UNIQUE,
+    Password VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS Admins (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Orders (
+    OrderId INT AUTO_INCREMENT PRIMARY KEY,
+    UserId INT,
+    TotalAmount DECIMAL(10, 2) NOT NULL,
+    Address TEXT NOT NULL,
+    PaymentMethod VARCHAR(50) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (UserId) REFERENCES Users(UserId)
+);
+
+CREATE TABLE IF NOT EXISTS OrderItems (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT,
+    book_id INT,
+    quantity INT NOT NULL,
+    Price DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES Orders(OrderId),
+    FOREIGN KEY (book_id) REFERENCES Books(BookId)
+);
+
+CREATE TABLE IF NOT EXISTS Reviews (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    book_id INT,
+    user_id INT,
+    rating INT NOT NULL,
+    comment TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (book_id) REFERENCES Books(BookId),
+    FOREIGN KEY (user_id) REFERENCES Users(UserId)
+);
+
+CREATE TABLE IF NOT EXISTS new_arrivals (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    book_name VARCHAR(255) NOT NULL,
+    author VARCHAR(255) NOT NULL,
+    description TEXT,
+    price DECIMAL(10, 2) NOT NULL,
+    image_url VARCHAR(255),
+    release_datetime DATETIME
+);
